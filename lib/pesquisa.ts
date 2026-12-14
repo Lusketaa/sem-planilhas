@@ -32,8 +32,11 @@ export function lerFeed(xml: string, fonte: string): Materia[] {
   });
 }
 
+/** Janela da pesquisa, em dias: curta, para o fato ser recente e a busca trazer o que ainda não foi muito visto. */
+export const DIAS_DA_PESQUISA = 7;
+
 /** Das últimas `dias`, sem repetir link nem título. */
-export function recentes(ms: Materia[], agora: number, dias = 14): Materia[] {
+export function recentes(ms: Materia[], agora: number, dias = DIAS_DA_PESQUISA): Materia[] {
   const vistos = new Set<string>();
   return ms.filter((m) => {
     const t = m.data ? Date.parse(m.data) : NaN;
@@ -46,7 +49,7 @@ export function recentes(ms: Materia[], agora: number, dias = 14): Materia[] {
 }
 
 /** Busca do Google Notícias em RSS, em português do Brasil. */
-export const urlNoticias = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:14d`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+export const urlNoticias = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:${DIAS_DA_PESQUISA}d`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
 
 /** Primeiro bloco JSON da resposta (modelos às vezes cercam com texto ou ```). */
 export function extrairJson<T>(texto: string): T {
@@ -64,7 +67,7 @@ Quem procurar: ${p.bom}
 Sinal de que a empresa precisa agora: ${p.sinal}
 Onde esse cliente aparece: ${p.onde}
 
-Escreva de 4 a 6 buscas curtas (2 a 6 palavras cada) para o Google Notícias em português, que tragam matérias recentes sobre empresas nesse momento. Use as palavras que um jornalista usaria (ex.: "startup capta rodada seed", "abre segunda unidade"). Sem aspas nem operadores.
+Escreva de 4 a 6 buscas curtas (2 a 6 palavras cada) para o Google Notícias em português, que tragam matérias recentes sobre empresas nesse momento. Use as palavras que um jornalista usaria (ex.: "startup capta rodada seed", "abre segunda unidade"). Em cada busca, ponha entre aspas a expressão exata que precisa aparecer na matéria (ex.: "nova identidade visual" estúdio), para fugir de resultado genérico. Sem outros operadores.
 Responda só com JSON: {"buscas": ["..."]}`;
 }
 
@@ -84,6 +87,7 @@ Para cada uma devolva:
 - resumo: o que a matéria diz sobre a empresa, em 2 ou 3 frases. Só o que está escrito: não deduza ordem, causa nem mudança de cidade
 - pergunta: UMA pergunta aberta para a primeira mensagem, sobre a experiência da pessoa com esse fato, que só faça sentido para ela. Sem citar valores, faturamento ou investidores (a não ser que a matéria diga que está captando), sem "X ou Y?" que trate uma escolha como defeito e sem falar do que você vende
 - segunda_pergunta: a próxima pergunta, no mesmo assunto, para usar se a pessoa responder
+Empresa grande ou muito conhecida, das que aparecem no topo de qualquer busca, só entra se "Quem procurar" pedir esse porte; sem isso, dê nota baixa e prefira as menores e menos citadas.
 No máximo ${max}. Se nenhuma combinar, devolva a lista vazia.
 Responda só com JSON: {"empresas": [{"empresa": "", "contato": "", "cargo": "", "fato": "", "link": "", "combina": "", "nota": 0, "resumo": "", "pergunta": "", "segunda_pergunta": ""}]}
 

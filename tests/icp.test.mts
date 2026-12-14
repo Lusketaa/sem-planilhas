@@ -41,6 +41,7 @@ test("perfilDaPesquisa: geral sem ICP; ICP estreita e herda o que ficou vazio", 
   assert.match(b, /Pesquisa do ICP “Games”/);
   assert.match(b, /Regra de prova/);
   assert.match(briefDaPesquisa(geral, null), /^Pesquisa geral\./);
+  assert.match(briefDaPesquisa(geral, null), /Como buscar: .*última semana/);
 });
 
 test("exemplosDoIcp: marca o ICP e não repete quem já está na base", () => {

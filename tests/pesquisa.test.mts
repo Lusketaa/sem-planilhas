@@ -12,7 +12,8 @@ test("lerFeed e recentes: tira repetidas e antigas", () => {
   const ms = lerFeed(rss([["Alfa capta R$ 2 mi", "https://n.com/a", "Thu, 03 Dec 2026 10:00:00 GMT"], ["Alfa capta R$ 2 mi", "https://n.com/a2", "Thu, 03 Dec 2026 10:00:00 GMT"], ["Velha", "https://n.com/v", "Mon, 01 Sep 2026 10:00:00 GMT"]]), "Google");
   assert.equal(ms[0].fonte, "Portal X");
   assert.deepEqual(recentes(ms, agora).map((m) => m.link), ["https://n.com/a"]);
-  assert.match(urlNoticias("startup capta seed"), /^https:\/\/news\.google\.com\/rss\/search\?q=startup%20capta%20seed%20when%3A14d/);
+  assert.match(urlNoticias("startup capta seed"), /^https:\/\/news\.google\.com\/rss\/search\?q=startup%20capta%20seed%20when%3A7d/);
+  assert.match(promptBuscas(geral), /entre aspas/);
   assert.match(promptBuscas(geral), /Captou ou lançou/);
 });
 

@@ -59,6 +59,7 @@ export function briefDaPesquisa(geral: Config, id?: string | null): string {
     `Quem evitar: ${n.foraDoPerfil}`,
     n.sinal && `Sinal de que precisa agora: ${n.sinal}`,
     `Onde pesquisar: ${n.fontes.join("; ")}`,
+    "Como buscar: ponha entre aspas as palavras exatas que o post ou a matéria teria (ex.: \"identidade visual\" \"desenvolvi\"), filtre a última semana e não pare na primeira página: os primeiros resultados são das empresas grandes e conhecidas; as que combinam costumam estar nas páginas seguintes.",
     `Faixas: foco = ${cfg.faixas.foco}; radar = ${cfg.faixas.radar}.`,
     "Regra de prova: cada empresa precisa de um fato recente com data e o link exato da fonte. Não invente empresa, pessoa nem link.",
   ].filter(Boolean).join("\n");

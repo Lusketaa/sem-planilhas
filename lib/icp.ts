@@ -63,6 +63,9 @@ export function perfilDaPesquisa(geral: Perfil, icp: Icp | null): Perfil {
   };
 }
 
+/** Método de busca na web: termos exatos, última semana e além da primeira página, onde ficam os resultados grandes e disputados. */
+export const COMO_BUSCAR = "Como buscar: ponha entre aspas as palavras exatas que o post ou a matéria teria (ex.: \"identidade visual\" \"desenvolvi\"), filtre a última semana e não pare na primeira página: os primeiros resultados são das empresas grandes e conhecidas; as que combinam costumam estar nas páginas seguintes.";
+
 /** Pedido de pesquisa em texto, igual para qualquer IA (app, npx ou MCP). */
 export function briefDaPesquisa(geral: Perfil, icp: Icp | null): string {
   const p = perfilDaPesquisa(geral, icp);
@@ -73,6 +76,7 @@ export function briefDaPesquisa(geral: Perfil, icp: Icp | null): string {
     p.ruim && `Quem evitar: ${p.ruim}`,
     `Sinal de que precisa agora: ${p.sinal}`,
     `Onde pesquisar: ${p.onde}`,
+    COMO_BUSCAR,
     "Regra de prova: cada empresa precisa de um fato recente com data e o link da fonte. Não invente empresa, pessoa nem link.",
   ].filter(Boolean).join("\n");
 }
